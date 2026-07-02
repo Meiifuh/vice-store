@@ -1,0 +1,146 @@
+@use 'variables' as v;
+@use 'mixins' as m;
+
+// --- BOTONES ---
+
+
+%btn-base {
+    display: inline-block;
+    padding: 0.8rem 2rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 4px;
+    text-align: center;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+
+// --- ANIMACIÓN PULSO NEÓN ---
+@keyframes neonPulse {
+    0%, 100% {
+        box-shadow: 0 0 5px v.$color-primary;
+    }
+    50% {
+        box-shadow: 0 0 20px v.$color-primary, 0 0 10px v.$color-primary;
+    }
+}
+
+.btn-primary {
+    @extend %btn-base;
+    background-color: transparent;
+    color: v.$color-primary;
+    border: 2px solid v.$color-primary;
+    margin-top: 1.5rem;
+    // Aplicamos el pulso de neón de forma sutil y continua
+    animation: neonPulse 2s infinite ease-in-out;
+
+    &:hover {
+        background-color: v.$color-primary;
+        color: #fff;
+        box-shadow: 0 0 25px v.$color-primary, 0 0 10px v.$color-primary;
+        animation: none; // Detiene el pulso sutil para aplicar el brillo completo estático
+    }
+}
+
+.btn-secondary {
+    @extend %btn-base;
+    width: 100%;
+    background-color: v.$color-secondary;
+    color: v.$color-bg;
+    border: none;
+
+    &:hover {
+        background-color: #fff;
+    }
+}
+
+// --- TARJETAS DE PRODUCTO ---
+.card {
+    background-color: #111;
+    border: 1px solid #333;
+    border-radius: 8px;
+    padding: 1.5rem;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+
+    &:hover {
+        transform: translateY(-5px);
+        border-color: v.$color-secondary;
+    }
+
+    .card-img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        border-radius: 4px;
+        margin-bottom: 1rem;
+    }
+
+    h3 {
+        margin-bottom: 0.5rem;
+        font-size: 1.2rem;
+    }
+
+    p {
+        color: v.$color-primary;
+        font-weight: bold;
+        font-size: 1.1rem;
+        margin-bottom: 1.5rem;
+    }
+}
+
+// --- FORMULARIO DE CONTACTO ---
+.contact-section {
+    padding: 4rem 2rem;
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto;
+
+    h2 {
+        color: v.$color-primary;
+        margin-bottom: 1rem;
+        font-size: 2.5rem;
+        text-transform: uppercase;
+    }
+
+    p {
+        margin-bottom: 2rem;
+        color: #ccc;
+    }
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    text-align: left;
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+
+        label {
+            font-weight: bold;
+            color: v.$color-secondary;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 0.8rem;
+            background-color: #1a1a1a;
+            border: 1px solid #444;
+            color: v.$color-text;
+            border-radius: 4px;
+            font-family: v.$font-main;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+
+            &:focus {
+                outline: none;
+                border-color: v.$color-primary;
+                box-shadow: 0 0 8px rgba(255, 0, 127, 0.5);
+            }
+        }
+    }
+}

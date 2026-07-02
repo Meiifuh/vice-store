@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Catálogo completo de productos de Vice Store.">
+    <title>Vice Store | Productos</title>
+    <!-- OJO A LA RUTA: Como estamos dentro de /pages, hay que subir un nivel (../) para llegar al css -->
+    <link rel="stylesheet" href="../css/main.css">
+</head>
+<body>
+    
+    <header class="header">
+        <div class="header-logo">
+            <h2>VICE STORE</h2>
+        </div>
+        <nav class="navbar">
+            <ul class="nav-links">
+                <!-- Rutas ajustadas por estar dentro de la carpeta pages -->
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="productos.html">Productos</a></li>
+                <li><a href="personajes.html">Personajes</a></li>
+                <li><a href="nosotros.html">Nosotros</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <section class="featured">
+            <h2>Catálogo Completo</h2>
+            <div class="grid-container">
+                <!-- Producto 1 -->
+                <article class="card">
+                    <img src="../assets/img/remera-vice.webp" alt="Remera de algodón negro con un logotipo retro estilo Miami Vice en colores rosa neón y cian" class="card-img">
+                    <h3>Remera Vice City</h3>
+                    <p>$ 25.000</p>
+                    <button class="btn-secondary">Añadir al carrito</button>
+                </article>
+                <!-- Producto 2 -->
+                <article class="card">
+                    <img src="../assets/img/gorra.webp" alt="Gorra de algodón con un logotipo retro estilo Miami Vice en colores rosa neón y cian" class="card-img">
+                    <h3>Gorra Neón</h3>
+                    <p>$ 15.000</p>
+                    <button class="btn-secondary">Añadir al carrito</button>
+                </article>
+                <!-- Producto 3 -->
+                <article class="card">
+                    <img src="../assets/img/taza.webp" alt="Taza termoactiva con diseño retro de Miami Vice" class="card-img">
+                    <h3>Taza Termoactiva</h3>
+                    <p>$ 12.000</p>
+                    <button class="btn-secondary">Añadir al carrito</button>
+                </article>
+                <!-- Producto 4 -->
+                <article class="card">
+                    <img src="../assets/img/llavero.webp" alt="Llavero en forma de flamingo con diseño retro de Miami Vice" class="card-img">
+                    <h3>Llavero Flamingo</h3>
+                    <p>$ 8.000</p>
+                    <button class="btn-secondary">Añadir al carrito</button>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 Vice Store. Proyecto de Desarrollo Web.</p>
+    </footer>
+
+</body>
+</html>
