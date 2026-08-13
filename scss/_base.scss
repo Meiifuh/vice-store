@@ -7,23 +7,14 @@
     box-sizing: border-box;
 }
 
-body {
-    background-color: v.$color-bg;
-    color: v.$color-text;
-    font-family: v.$font-main;
-}
 html {
     scroll-behavior: smooth;
 }
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
 body {
     background-color: v.$color-bg;
     color: v.$color-text;
     font-family: v.$font-main;
+    overflow-x: hidden;
 }
+

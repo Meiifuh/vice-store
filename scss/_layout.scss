@@ -90,7 +90,7 @@
         mask-image: linear-gradient(to bottom, transparent, #000 60%);
     }
 
-    // Forzamos a los elementos a estar arriba de la cuadrícula animada
+    // Forzar elementos para estar arriba de la cuadricula
     h1, p, .btn-primary {
         position: relative;
         z-index: 1;
@@ -231,9 +231,17 @@
 
 // Animación de rebote para la flecha
 @keyframes bounce {
-    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
-    40% { transform: translateY(-20px); }
-    60% { transform: translateY(-10px); }
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+    }
+
+    40% {
+        transform: translateY(-20px);
+    }
+
+    60% {
+        transform: translateY(-10px);
+    }
 }
 
 // --- SECCIÓN INTRO (PARALLAX) ---
@@ -252,14 +260,13 @@
         text-shadow: 0 0 10px v.$color-primary;
         text-transform: uppercase;
         margin-bottom: 1rem;
-        opacity: 0; // Inicia invisible
-        animation: fadeInDown 1s ease-out forwards; // Animación de entrada
+        opacity: 0;
+        animation: fadeInDown 1s ease-out forwards;
     }
 
     p {
         font-size: 1.2rem;
         opacity: 0;
-        // Retraso de 0.5s para que entre después del título
         animation: fadeInDown 1s ease-out 0.5s forwards; 
     }
 
@@ -269,10 +276,26 @@
         font-size: 2rem;
         color: v.$color-secondary;
         opacity: 0;
-        // Encadena la entrada (retrasada 1s) con el rebote infinito (retrasado 2s)
         animation: 
             fadeInDown 1s ease-out 1s forwards, 
             bounce 2s infinite 2s; 
+    }
+
+    // Adaptación para celulares
+    @media (max-width: 480px) {
+        .neon-title {
+            font-size: 2.4rem;
+            line-height: 1.1;
+            width: 100%;
+            max-width: 100%;
+            padding: 0 1rem;
+            text-align: center;
+            overflow-wrap: break-word;
+        }
+
+        p {
+            font-size: 1rem;
+        }
     }
 }
 
@@ -282,9 +305,23 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    clip-path: inset(0 0 0 0); 
+    clip-path: inset(0 0 0 0);
 
-    // Capa de degradado para fundir los bordes superior e inferior
+    // Imagen de fondo
+    .parallax-bg {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        z-index: 0;
+        filter: brightness(0.4);
+    }
+
+    // Degradado para fundir los bordes
     &::after {
         content: '';
         position: absolute;
@@ -299,31 +336,20 @@
             transparent 80%,
             v.$color-bg 100%
         );
-        z-index: 0;
-        pointer-events: none; // Evita que el degradado bloquee clicks
+        z-index: 1;
+        pointer-events: none;
     }
 
-    .parallax-bg {
-        position: fixed; 
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100vh;
-        background-size: cover;
-        background-position: center;
-        background-repeat: no-repeat;
-        z-index: -1;
-        filter: brightness(0.4); 
-    }
-
+    // Caja de información
     .info-box {
+        position: relative;
         background: rgba(0, 0, 0, 0.7);
         padding: 3rem;
         border: 1px solid v.$color-secondary;
         border-radius: 8px;
         text-align: center;
         max-width: 500px;
-        z-index: 1; // Debe ser mayor a 0 para estar sobre el degradado
+        z-index: 2;
         opacity: 0;
         transform: translateY(30px);
         animation: slideUpFade 1s ease-out forwards;
@@ -343,11 +369,103 @@
             line-height: 1.5;
         }
     }
-}
 
-// Animación de rebote para la flecha
-@keyframes bounce {
-    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
-    40% { transform: translateY(-20px); }
-    60% { transform: translateY(-10px); }
+    .character-parallax {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    clip-path: inset(0 0 0 0);
+
+    // Imagen de fondo
+    .parallax-bg {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        z-index: 0;
+        filter: brightness(0.4);
+    }
+
+    // Degradado para fundir los bordes
+    &::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+            to bottom,
+            v.$color-bg 0%,
+            transparent 20%,
+            transparent 80%,
+            v.$color-bg 100%
+        );
+        z-index: 1;
+        pointer-events: none;
+    }
+
+    // Caja de información
+    .info-box {
+        position: relative;
+        background: rgba(0, 0, 0, 0.7);
+        padding: 3rem;
+        border: 1px solid v.$color-secondary;
+        border-radius: 8px;
+        text-align: center;
+        max-width: 500px;
+        z-index: 2;
+        opacity: 0;
+        transform: translateY(30px);
+        animation: slideUpFade 1s ease-out forwards;
+        animation-timeline: view();
+        animation-range: entry 10% cover 30%;
+
+        h2 {
+            color: v.$color-secondary;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        p {
+            color: #fff;
+            font-size: 1.2rem;
+            line-height: 1.5;
+        }
+    }
+
+    // Adaptación para dispositivos móviles
+    @media (max-width: 768px) {
+        // Reducimos la altura a 70vh. Al ser menos vertical, la imagen requiere menos zoom.
+        height: 70vh;
+
+        .parallax-bg {
+            position: absolute;
+            height: 100%;
+            // Alineamos la imagen arriba al centro para priorizar los rostros
+            background-position: center top; 
+        }
+
+        .info-box {
+            width: calc(100% - 2rem);
+            max-width: 500px;
+            padding: 2rem 1.5rem;
+
+            h2 {
+                font-size: 2.5rem;
+            }
+
+            p {
+                font-size: 1rem;
+            }
+        }
+    }
+}
 }

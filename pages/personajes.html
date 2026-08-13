@@ -3,8 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Conoce a los protagonistas de Vice City.">
+    <meta name="description" content="Conoce a los protagonistas de Vice City: Lucía y Jason.">
     <title>Vice Store | Personajes</title>
+    <!-- Ruta correcta hacia main.css -->
     <link rel="stylesheet" href="../css/main.css">
 </head>
 <body>
@@ -24,26 +25,32 @@
         </nav>
     </header>
 
-    <main class="parallax-main">
+    <main class="main-content">
+        <!-- Pantalla introductoria -->
         <section class="intro-screen">
-            <h1 class="neon-title">Conoce a los Protagonistas</h1>
-            <p>Desplaza hacia abajo</p>
+            <h1 class="neon-title">Conoce a los<br>Protagonistas</h1>
+            <p>Descubre a los personajes principales de esta nueva era.</p>
             <div class="scroll-indicator">↓</div>
         </section>
 
-        <section class="character-parallax" id="lucia-section">
+        <!-- Sección Lucía -->
+        <section class="character-parallax">
+            <!-- La ruta sube un nivel (../) hacia assets -->
             <div class="parallax-bg" style="background-image: url('../assets/img/lucia.webp');"></div>
+            
             <div class="info-box">
                 <h2>Lucía</h2>
                 <p>Nacida y criada en las calles de Leonida. Sobrevivir es la única regla.</p>
             </div>
         </section>
 
-        <section class="character-parallax" id="jason-section">
+        <!-- Sección Jason -->
+        <section class="character-parallax">
             <div class="parallax-bg" style="background-image: url('../assets/img/jason.webp');"></div>
+            
             <div class="info-box">
                 <h2>Jason</h2>
-                <p>Lealtad, instinto y la capacidad de adaptarse a cualquier situación en Vice City.</p>
+                <p>Lealtad, instinto y capacidad de adaptarse a cualquier situación.</p>
             </div>
         </section>
     </main>
